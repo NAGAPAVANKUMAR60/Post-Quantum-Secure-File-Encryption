@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f2b">
+  <title>Post-Quantum File Vault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="header"><a class="brand" href="/"><span class="brand-icon">V</span><span><b>Vault</b><small>PRIVATE FILE WORKSPACE</small></span></a><span class="local"><i></i> Running on this computer</span></header>
+    <section class="hero"><div class="eyebrow"><span></span> POST-QUANTUM FILE PROTECTION</div><h1>Your files.<br><em>Locked locally.</em></h1><p>Encrypt and restore your own files in this private, local website. Your private key never leaves the server process.</p></section>
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-top"><span class="number">01</span><span class="kind">ENCRYPT</span></div><h2>Protect a file</h2><p class="sub">Choose a file up to 20 MB. Download the encrypted <code>.pqef</code> file; a local encrypted copy is also saved.</p>
+        <form class="file-form" data-action="encrypt"><label class="picker"><input type="file" name="file" required><span class="plus">+</span><b>Choose a file</b><small>Any file type · 20 MB maximum</small><span class="selected"></span></label><button type="submit">Encrypt and download <span>↗</span></button><div class="message" aria-live="polite"></div></form>
+      </article>
+      <article class="panel panel-blue">
+        <div class="panel-top"><span class="number">02</span><span class="kind">DECRYPT</span></div><h2>Restore a file</h2><p class="sub">Choose a <code>.pqef</code> file created with this project’s key to authenticate and restore the original.</p>
+        <form class="file-form" data-action="decrypt"><label class="picker"><input type="file" name="file" accept=".pqef,application/octet-stream" required><span class="plus">+</span><b>Choose encrypted file</b><small>Requires this project’s private key</small><span class="selected"></span></label><button type="submit">Decrypt and download <span>↗</span></button><div class="message" aria-live="polite"></div></form>
+      </article>
+    </section>
+    <section class="quantum"><div><div class="eyebrow">A SEPARATE LEARNING DEMO</div><h2>See a quantum circuit</h2><p>Qiskit simulates a small entangled pair of qubits. This educational demo does not encrypt or decrypt your files.</p></div><button id="run-demo" class="demo-button" type="button">Run Qiskit demo <span>→</span></button><pre id="demo-output" hidden></pre></section>
+    <footer><span>Encrypted files: <code>instance\storage</code></span><span>Private key: password-protected, local only</span></footer>
+    <p class="warning">Educational prototype. Back up the password-protected key file and remember its passphrase. Losing either means encrypted files cannot be recovered.</p>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
